@@ -14,7 +14,7 @@
           stdenvNoCC.mkDerivation (args // {
             src = ./.;
             doCheck = true;
-            phases = [ "checkPhase" ];
+            phases = [ "unpackPhase" "checkPhase" ];
           });
         # The pnpm store contents differ between Linux and Darwin, so the fixed-output hash is per OS
         pnpmDepsHash =
@@ -26,12 +26,12 @@
           lint = mkCheck {
             name = "check-lint";
             nativeBuildInputs = with pkgs; [ pnpm eslint ];
-            checkPhase = "pnpm lint";
+            checkPhase = "pnpm run lint";
           };
           format = mkCheck {
             name = "check-format";
             nativeBuildInputs = with pkgs; [ pnpm prettier ];
-            checkPhase = "pnpm format:check";
+            checkPhase = "pnpm run format:check";
           };
         };
         formatter = pkgs.alejandra;
