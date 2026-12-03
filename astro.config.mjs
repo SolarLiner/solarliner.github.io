@@ -9,7 +9,7 @@ export default defineConfig({
 	site: 'https://solarliner.dev',
 	markdown: {
 		processor: unified({
-			remarkPlugins: [remarkReadingTime],
+			remarkPlugins: [remarkReadingTime]
 		}),
 		drafts: true,
 		shikiConfig: {
@@ -23,8 +23,8 @@ export default defineConfig({
 			shikiConfig: {
 				experimentalThemes: {
 					light: 'vitesse-light',
-					dark: 'material-theme-palenight',
-				  },
+					dark: 'material-theme-palenight'
+				},
 				wrap: true
 			},
 			drafts: true
