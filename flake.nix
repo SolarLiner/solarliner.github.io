@@ -15,6 +15,7 @@
             src = ./.;
             doCheck = true;
             phases = [ "unpackPhase" "checkPhase" ];
+            postUnpackPhase = "pnpm install";
           });
         # The pnpm store contents differ between Linux and Darwin, so the fixed-output hash is per OS
         pnpmDepsHash =
@@ -25,12 +26,12 @@
         checks = {
           lint = mkCheck {
             name = "check-lint";
-            nativeBuildInputs = with pkgs; [ pnpm eslint ];
+            nativeBuildInputs = with pkgs; [ nodejs_24 pnpm eslint ];
             checkPhase = "pnpm run lint";
           };
           format = mkCheck {
             name = "check-format";
-            nativeBuildInputs = with pkgs; [ pnpm prettier ];
+            nativeBuildInputs = with pkgs; [ nodejs_24 pnpm prettier ];
             checkPhase = "pnpm run format:check";
           };
         };
