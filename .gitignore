@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # Nix result symlink
 result
+
+# IDEA
+.idea/
+!.idea/runConfigurations
