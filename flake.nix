@@ -12,7 +12,7 @@
         # The pnpm store contents differ between Linux and Darwin, so the fixed-output hash is per OS
         pnpmDepsHash =
           if pkgs.stdenv.hostPlatform.isLinux
-          then "sha256-tFVQnbX1sfmsGDLn5Geng9xeUnBOV2qAf8r1j6hVVCE="
+          then "sha256-o024bnOJjJhQ+er6UwqGHsZnHveqSrPD7UqwuYwIqkE="
           else "sha256-7TpSOOlJEAex6JoS4Toi8ZSUvjeKHnbDBeSBge7E4Pg=";
         pnpmDeps = pkgs.fetchPnpmDeps {
           pname = "solarliner.dev";
