@@ -16,6 +16,11 @@
             doCheck = true;
             phases = [ "checkPhase" ];
           });
+        # The pnpm store contents differ between Linux and Darwin, so the fixed-output hash is per OS
+        pnpmDepsHash =
+          if pkgs.stdenv.hostPlatform.isLinux
+          then "sha256-tFVQnbX1sfmsGDLn5Geng9xeUnBOV2qAf8r1j6hVVCE="
+          else "sha256-YqiFAWK2ZB3Zvo7AQn2AvHVdTUEUELCiSUqRmGB1oFc=";
       in rec {
         checks = {
           lint = mkCheck {
@@ -46,7 +51,7 @@
               inherit (finalAttrs) pname version src;
               pnpm = pkgs.pnpm;
               fetcherVersion = 4;
-              hash = "sha256-YqiFAWK2ZB3Zvo7AQn2AvHVdTUEUELCiSUqRmGB1oFc=";
+              hash = pnpmDepsHash;
             };
             nativeBuildInputs = with pkgs; [ nodejs_24 pnpm pnpmConfigHook ];
             buildPhase = ''
