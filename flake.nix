@@ -21,18 +21,18 @@
         checks = {
           lint = mkCheck {
             name = "check-lint";
-            nativeBuildInputs = with pkgs.nodePackages; [ pnpm eslint ];
+            nativeBuildInputs = with pkgs; [ pnpm eslint ];
             checkPhase = "pnpm lint";
           };
           format = mkCheck {
             name = "check-format";
-            nativeBuildInputs = with pkgs.nodePackages; [ pnpm prettier ];
+            nativeBuildInputs = with pkgs; [ pnpm prettier ];
             checkPhase = "pnpm format:check";
           };
         };
         formatter = pkgs.alejandra;
         devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [ nodejs_20 nodePackages.pnpm ];
+          buildInputs = with pkgs; [ nodejs_24 pnpm ];
           shellHook = ''
             pnpm install
           '';

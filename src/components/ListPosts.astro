@@ -17,18 +17,11 @@ const { posts, FirstBig = false } = Astro.props
 		FirstBig && `md:[&>*:first-child]:col-span-2`
 	)}
 >
-	{
-		posts.map(async (post) => {
-			const { remarkPluginFrontmatter } = await post.render()
+	{posts.map(async (post) => {
+		const {
+			frontmatter: { minutesRead }
+		} = post.rendered?.metadata
 
-			return (
-				<PostCard
-					id={post.id}
-					data={post.data}
-					slug={post.slug}
-					readTime={remarkPluginFrontmatter.minutesRead}
-				/>
-			)
-		})
-	}
+		return <PostCard id={post.id} data={post.data} readTime={minutesRead} eagerImage={true} />
+	})}
 </section>
