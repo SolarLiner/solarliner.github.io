@@ -1,11 +1,11 @@
 {
   inputs = {
-    # nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
     systems.url = "github:nix-systems/default";
-    pnpm2nix.url = "github:nzbr/pnpm2nix-nzbr";
   };
 
-  outputs = { self, nixpkgs, flake-utils, systems, pnpm2nix, ... }:
+  outputs = { self, nixpkgs, flake-utils, systems, ... }:
     flake-utils.lib.eachSystem (import systems) (system:
       let
         pkgs = import nixpkgs { inherit system; };
@@ -16,7 +16,6 @@
             doCheck = true;
             phases = [ "checkPhase" ];
           });
-        inherit (pnpm2nix.packages.${system}) mkPnpmPackage;
       in rec {
         checks = {
           lint = mkCheck {
@@ -39,12 +38,28 @@
         };
         packages = rec {
           default = website;
-          website = mkPnpmPackage {
+          website = pkgs.stdenv.mkDerivation (finalAttrs: {
             pname = "solarliner.dev";
             version = self.rev or "dirty";
             src = ./.;
-            installInPlace = true;
-          };
+            pnpmDeps = pkgs.fetchPnpmDeps {
+              inherit (finalAttrs) pname version src;
+              pnpm = pkgs.pnpm;
+              fetcherVersion = 4;
+              hash = "sha256-YqiFAWK2ZB3Zvo7AQn2AvHVdTUEUELCiSUqRmGB1oFc=";
+            };
+            nativeBuildInputs = with pkgs; [ nodejs_24 pnpm pnpmConfigHook ];
+            buildPhase = ''
+              runHook preBuild
+              pnpm build
+              runHook postBuild
+            '';
+            installPhase = ''
+              runHook preInstall
+              cp -r dist $out
+              runHook postInstall
+            '';
+          });
           server = pkgs.writeShellScript "server.sh" ''
             ${pkgs.http-server}/bin/http-server ${packages.website}
           '';
