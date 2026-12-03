@@ -9,31 +9,38 @@
     flake-utils.lib.eachSystem (import systems) (system:
       let
         pkgs = import nixpkgs { inherit system; };
-        mkCheck = args:
-          with pkgs;
-          stdenvNoCC.mkDerivation (args // {
-            src = ./.;
-            doCheck = true;
-            phases = [ "unpackPhase" "checkPhase" ];
-            postUnpackPhase = "pnpm install";
-          });
         # The pnpm store contents differ between Linux and Darwin, so the fixed-output hash is per OS
         pnpmDepsHash =
           if pkgs.stdenv.hostPlatform.isLinux
           then "sha256-tFVQnbX1sfmsGDLn5Geng9xeUnBOV2qAf8r1j6hVVCE="
-          else "sha256-YqiFAWK2ZB3Zvo7AQn2AvHVdTUEUELCiSUqRmGB1oFc=";
+          else "sha256-7TpSOOlJEAex6JoS4Toi8ZSUvjeKHnbDBeSBge7E4Pg=";
+        pnpmDeps = pkgs.fetchPnpmDeps {
+          pname = "solarliner.dev";
+          version = self.rev or "dirty";
+          src = ./.;
+          pnpm = pkgs.pnpm;
+          fetcherVersion = 4;
+          hash = pnpmDepsHash;
+        };
+        mkCheck = name: script: pkgs.stdenv.mkDerivation {
+          pname = "check-${name}";
+          version = self.rev or "dirty";
+          src = ./.;
+          inherit pnpmDeps;
+          nativeBuildInputs = with pkgs; [ nodejs_24 pnpm pnpmConfigHook ];
+          buildPhase = ''
+            runHook preBuild
+            pnpm run ${script}
+            runHook postBuild
+          '';
+          installPhase = ''
+            touch $out
+          '';
+        };
       in rec {
         checks = {
-          lint = mkCheck {
-            name = "check-lint";
-            nativeBuildInputs = with pkgs; [ nodejs_24 pnpm eslint ];
-            checkPhase = "pnpm run lint";
-          };
-          format = mkCheck {
-            name = "check-format";
-            nativeBuildInputs = with pkgs; [ nodejs_24 pnpm prettier ];
-            checkPhase = "pnpm run format:check";
-          };
+          lint = mkCheck "lint" "lint";
+          format = mkCheck "format" "format:check";
         };
         formatter = pkgs.alejandra;
         devShells.default = pkgs.mkShell {
@@ -48,12 +55,7 @@
             pname = "solarliner.dev";
             version = self.rev or "dirty";
             src = ./.;
-            pnpmDeps = pkgs.fetchPnpmDeps {
-              inherit (finalAttrs) pname version src;
-              pnpm = pkgs.pnpm;
-              fetcherVersion = 4;
-              hash = pnpmDepsHash;
-            };
+            inherit pnpmDeps;
             nativeBuildInputs = with pkgs; [ nodejs_24 pnpm pnpmConfigHook ];
             buildPhase = ''
               runHook preBuild
