@@ -12,11 +12,9 @@ const { title, subtitle } = Astro.props
 <div class='flex justify-start items-center gap-2 title'>
 	<Shape />
 	<Title>{title}</Title>
-	{
-		subtitle && (
-			<>
-				— <h2 class='text-3xl'>{subtitle}</h2>
-			</>
-		)
-	}
+	{subtitle && (
+		<>
+			— <h2 class='text-3xl'>{subtitle}</h2>
+		</>
+	)}
 </div>
