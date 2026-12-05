@@ -13,7 +13,7 @@
         pnpmDepsHash =
           if pkgs.stdenv.hostPlatform.isLinux
           then "sha256-o024bnOJjJhQ+er6UwqGHsZnHveqSrPD7UqwuYwIqkE="
-          else "sha256-7TpSOOlJEAex6JoS4Toi8ZSUvjeKHnbDBeSBge7E4Pg=";
+          else "sha256-vkPyxPajQ2Oe+XyVSQ6PYI6qZSOC7mJbJgyKQjTsRww=";
         pnpmDeps = pkgs.fetchPnpmDeps {
           pname = "solarliner.dev";
           version = self.rev or "dirty";
@@ -41,6 +41,7 @@
         checks = {
           lint = mkCheck "lint" "lint";
           format = mkCheck "format" "format:check";
+          test = mkCheck "test" "test";
         };
         formatter = pkgs.alejandra;
         devShells.default = pkgs.mkShell {
