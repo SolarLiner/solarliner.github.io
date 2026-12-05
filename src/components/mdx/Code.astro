@@ -3,4 +3,6 @@ import CodeRaw from './Code.raw.vue'
 const { props } = Astro
 ---
 
-<CodeRaw client:load {...props}><slot/></CodeRaw>
+<CodeRaw client:load {...props}>
+	<slot />
+</CodeRaw>

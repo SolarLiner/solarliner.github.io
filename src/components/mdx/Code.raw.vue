@@ -9,10 +9,9 @@ defineOptions({ inheritAttrs: false })
 
 const copied = ref(false)
 const checkClass = computed(() =>
-	cn(
-		'check-span absolute rounded-md transition-all ease-in text-green-600 dark:text-green-400',
-		{ 'opacity-0 pointer-events-none': !copied.value }
-	)
+	cn('check-span absolute rounded-md transition-all ease-in text-green-600 dark:text-green-400', {
+		'opacity-0 pointer-events-none': !copied.value
+	})
 )
 const buttonClass = computed(() =>
 	cn(

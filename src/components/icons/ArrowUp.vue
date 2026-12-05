@@ -1,21 +1,24 @@
 <script setup lang="ts">
-const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+const { width = 24, height = 24 } = defineProps<{
+	width?: number | string
+	height?: number | string
+}>()
 </script>
 
 <template>
-<svg
-	class='feather feather-arrow-up-right icon icon-tabler'
-	fill='none'
-	:height="height"
-	stroke='currentColor'
-	stroke-linecap='round'
-	stroke-linejoin='round'
-	stroke-width='2.5'
-	viewBox='0 0 24 24'
-	:width="width"
-	xmlns='http://www.w3.org/2000/svg'
->
-	<line x1='7' x2='17' y1='17' y2='7'></line>
-	<polyline points='7 7 17 7 17 17'></polyline>
-</svg>
+	<svg
+		class="feather feather-arrow-up-right icon icon-tabler"
+		fill="none"
+		:height="height"
+		stroke="currentColor"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		stroke-width="2.5"
+		viewBox="0 0 24 24"
+		:width="width"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<line x1="7" x2="17" y1="17" y2="7"></line>
+		<polyline points="7 7 17 7 17 17"></polyline>
+	</svg>
 </template>

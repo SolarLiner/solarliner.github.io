@@ -19,7 +19,7 @@ module.exports = {
 				DEFAULT: {
 					css: {
 						'blockquote p:first-of-type::before': false,
-						'blockquote p:first-of-type::after': false,
+						'blockquote p:first-of-type::after': false
 					}
 				}
 			}

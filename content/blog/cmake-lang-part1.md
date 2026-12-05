@@ -4,11 +4,12 @@ description: CMake has a lot of things going. Its language is not one of them.
 heroImage: ../../assets/images/ajeet-mestry-UBhpOIHnazM-unsplash.jpeg
 category: Software Engineering
 pubDate: 2026-12-12
-tags: ["cmake", "build", "c++", "c", "software"]
+tags: ['cmake', 'build', 'c++', 'c', 'software']
 ---
-Do you like CMake? Do you know people that like CMake? *Were they honest with you?*
 
-It seems this project became a popular *seemingly despite itself*, and is now a critical part of the low-level infrastructure, instrumenting the build and packaging process for thousands and thousands of C/C++ projects. And yet, the vast majority of opinion ranges from "it's meh" to "I should burn this to the ground and go after everybody that made this project happen".
+Do you like CMake? Do you know people that like CMake? _Were they honest with you?_
+
+It seems this project became a popular _seemingly despite itself_, and is now a critical part of the low-level infrastructure, instrumenting the build and packaging process for thousands and thousands of C/C++ projects. And yet, the vast majority of opinion ranges from "it's meh" to "I should burn this to the ground and go after everybody that made this project happen".
 
 Why is that? Are we as systems engineers masochists? Are we stuck with a "good enough" solution that nobody has gotten involved in trying to make better?
 
@@ -64,29 +65,36 @@ endif()
 
 If you know a thing or two about CMake, you might be thinking right now that I've missed cache variables. It is true that cache variables are typed, however the type is nothing more than a hint for UIs to show different widgets. It's definitely possible to `set(MY_OPTION "hello" CACHE BOOL "...")` with no complaints; same with calling `cmake .. -DMY_OPTION=NOT_A_BOOLEAN`. Oh, and `-DMY_OPTION:BOOL` will not save you either. In fact, variables set in the command line simply overwrite the `set(...)` statements; you are free to redefine the type of the variable as you see fit when generating your build directory.
 
-It's worth mentioning it again; CMake does not do *any* type checking, and will not alert you of any suspicious-looking values that would not be matching the type assigned in the cache (or in as argument). If a path variable contains a forbidden character, if a boolean value contains a non-boolean keyword, the build will not only continue, but will probably succeed. You will probably not expect that *your CMake configuration* specifically was where the bug lies, when you start searching where something went wrong. New users definitely won't.
+It's worth mentioning it again; CMake does not do _any_ type checking, and will not alert you of any suspicious-looking values that would not be matching the type assigned in the cache (or in as argument). If a path variable contains a forbidden character, if a boolean value contains a non-boolean keyword, the build will not only continue, but will probably succeed. You will probably not expect that _your CMake configuration_ specifically was where the bug lies, when you start searching where something went wrong. New users definitely won't.
+
 ## All variables exist, even if you don't define them
 
 CMake really doesn't like when variables don't exist. CMake is also shy; instead of telling you, he will pretend they already exist but instead hold an empty string. If you make a typo, you can end up pulling your hair out before you realize the issue. If you're reading an out-of-date documentation of an external module (such as when using external dependencies that use CMake), the variable may have been renamed and nothing bad will happen. That is unless the module explicitly checks that all required information is present, which they really rarely do.
+
 ## There are no expressions
 
 CMake is part of a very exclusive group of languages without any support for expressions. Everything you ever describe in CMake is statements. The other language I know that only has statements (and I'm using "language" rather loosely at that) is assembly.
 
-> Yes, I know that literals *are* expressions, and therefore my statement is technically incorrect. I should be writing about *compound expressions* or *non-terminals*, here. Pour one for the compiler engineers, for their occupation has made it impossible for them to *not* be pedantic about things.
+> Yes, I know that literals _are_ expressions, and therefore my statement is technically incorrect. I should be writing about _compound expressions_ or _non-terminals_, here. Pour one for the compiler engineers, for their occupation has made it impossible for them to _not_ be pedantic about things.
 
 Because the language does not have expressions, there are no computations that can ever be carried out. In fact, there are kind of no statements either, because all control flow is implemented as functions, or more specifically macros like what you would see in macro assemblers.
 
-Because the language does not have expressions, CMake also lacks assignment operators. This means that there are no ways to set variables by any other way than by calling a function (namely, `set(...)`). Therefore, changing any variable requires calling a function that will set the variable from *inside its function*, before finishing execution. Therefore, you need a way to control the scope of variables, to be able to "leak" them to the caller.
+Because the language does not have expressions, CMake also lacks assignment operators. This means that there are no ways to set variables by any other way than by calling a function (namely, `set(...)`). Therefore, changing any variable requires calling a function that will set the variable from _inside its function_, before finishing execution. Therefore, you need a way to control the scope of variables, to be able to "leak" them to the caller.
 Even Bash, the spiritual father of the CMake language, uses = to declare and define variables. In CMake, function calls take out parameters which will end up creating the variable after they're done executing.
 
 You cannot know from reading the code what variables are created where, unless you know what the function does and which argument takes the name that will create the variable. And because of the lack of any convention, it's anybody's guess which argument is the one that defines the name of the output variable. And sometimes, it's not even possible, or only a base name can be given. In all cases, variables are silently overwritten, with no warning or trace.
 This pattern is sanctioned by CMake as the right way to do things ... because it's the only way to do things. The CMake language can only have side effects. In a way, it's the anti-Haskell.
+
 # A look outside
+
 ## C\#'s build system
+
 C# projects will implicitly compile all `*.cs` files under its project root (an XML file with a `.csproj` extension). The convention becomes "all C# files at the root and in any subfolders are compiled under this project". A single project can only have a single target. To build a library and tests, you'll need two projects; one for the library implementation, and the second for your unit tests, referencing the project and your unit testing library of choice. Additional configuration, such as preprocessor defines, go in each `.csproj`.
 
 Code generation can be integrated by specifying a command to execute as a custom task, and registering it to execute before the main compilation.
+
 ## ... is also a C/C++ build system
+
 When using Visual Studio on Windows for C/C++ projects, the exact same build system is used. Since it's Windows-specific in this case, it cannot be used for cross-platform projects. However, many of the concepts above still work: it's possible for the build system to automatically find files to compile in a specific folder
 
 # Side-stepping the interface

@@ -18,8 +18,8 @@ const { posts, FirstBig = false } = Astro.props
 	)}
 >
 	{posts.map(async (post) => {
-     	console.log(post.rendered?.metadata?.frontmatter)
-        const minutesRead = post.rendered?.metadata?.frontmatter?.minutesRead
+		console.log(post.rendered?.metadata?.frontmatter)
+		const minutesRead = post.rendered?.metadata?.frontmatter?.minutesRead
 
 		return <PostCard id={post.id} data={post.data} readTime={minutesRead} eagerImage={true} />
 	})}
