@@ -1,6 +1,7 @@
+import type { Category } from '@/data/categories'
 import { getCollection } from 'astro:content'
 
-export const getCategories = async () => {
+export const getCategories = async (): Promise<Category[]> => {
 	const posts = await getCollection('blog')
 	const categories = new Set(posts.map((post) => post.data.category))
 	return Array.from(categories)
@@ -33,7 +34,7 @@ export const getPostByTag = async (tag: string) => {
 	})
 }
 
-export const filterPostsByCategory = async (category: string) => {
+export const filterPostsByCategory = async (category: Category) => {
 	const posts = await getPosts()
-	return posts.filter((post) => post.data.category.toLowerCase() === category)
+	return posts.filter((post) => post.data.category === category)
 }

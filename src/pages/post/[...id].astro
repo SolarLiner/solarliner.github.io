@@ -1,21 +1,20 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content'
-import BlogPost from '@/layouts/BlogPost'
-import ListRelatedPosts from '@/components/ListRelatedPosts'
-import Share from '@/components/Share'
-import TableOfContents from '@/components/TableOfContents'
-import { getPosts } from '@/utils'
-import Disqus from '@/components/Disqus'
+import BlogPost from '@/layouts/BlogPost.astro'
+import ListRelatedPosts from '@/components/ListRelatedPosts.astro'
+import Share from '@/components/Share.astro'
+import TableOfContents from '@/components/TableOfContents.astro'
+import { getPosts } from '@/utils/post'
+import Disqus from '@/components/Disqus.astro'
 import { disqusConfig } from '@/data/disqus.config'
-import Code from '@/components/mdx/Code'
-import SButton from '@/components/mdx/SButton'
+import Code from '@/components/mdx/Code.astro'
+import SButton from '@/components/mdx/SButton.astro'
 import { Image } from 'astro:assets'
+import Blockquote from '@/components/mdx/Blockquote.astro'
 
 const posts = await getCollection('blog')
 export async function getStaticPaths() {
 	const posts = await getPosts()
-	console.log(posts)
-
 	return posts.map((post) => ({
 		params: { id: post.id },
 		props: post
@@ -56,8 +55,8 @@ const {
 
 		<!-- post -->
 		<article class='max-w-full w-full'>
-			<main class='prose prose-lg md:prose-xl dark:prose-invert mb-12 min-w-full'>
-				<Content components={{ pre: Code, img: Image, SButton }} />
+			<main data-code-blocks class='prose prose-lg md:prose-xl dark:prose-invert mb-12 min-w-full'>
+				<Content components={{ blockquote: Blockquote, img: Image, pre: Code, SButton }} />
 			</main>
 
 			<!-- related posts -->
@@ -72,3 +71,43 @@ const {
 
 	{disqusEnabled && <Disqus />}
 </BlogPost>
+
+<script>
+	import { createApp, createStaticVNode, h, type App } from 'vue'
+	import CodeRaw from '../../components/mdx/Code.raw.vue'
+
+	let apps: { app: App; container: HTMLElement }[] = []
+
+	document.addEventListener('astro:page-load', () => {
+		apps = apps.filter(({ app, container }) => {
+			if (container.isConnected) return true
+			app.unmount()
+			return false
+		})
+
+		// Markdown content is rendered as HTML and does not use the MDX component map.
+		document
+			.querySelectorAll('main[data-code-blocks] pre:not([data-code-component])')
+			.forEach((pre) => {
+				if (pre.closest('astro-island')) return
+
+				const attributes = Object.fromEntries(
+					Array.from(pre.attributes, ({ name, value }) => [name, value])
+				)
+				const html = pre.innerHTML
+				const childCount = pre.childNodes.length
+				const container = document.createElement('div')
+				container.style.display = 'contents'
+				pre.replaceWith(container)
+
+				const app = createApp({
+					render: () =>
+						h(CodeRaw, attributes, {
+							default: () => (childCount ? [createStaticVNode(html, childCount)] : [])
+						})
+				})
+				app.mount(container)
+				apps.push({ app, container })
+			})
+	})
+</script>

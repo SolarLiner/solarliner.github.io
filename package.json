@@ -29,16 +29,21 @@
 		"format:check": "prettier --plugin-search-dir=. --check .",
 		"format": "prettier --plugin-search-dir=. --write .",
 		"lint": "eslint .",
+		"test": "vitest run",
 		"pre-commit": "lint-staged",
 		"prepare": "husky"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "^7.3.10",
 		"@astrojs/rss": "4.0.20",
+		"@astrojs/vue": "^7.1.6",
 		"@tailwindcss/postcss": "^4.3.5",
 		"astro": "7.4.14",
 		"astro-font": "^1.2.0",
-		"sharp": "^0.35.6"
+		"rehype-github-alerts": "^4.2.0",
+		"sharp": "^0.35.6",
+		"shiki": "^4.6.0",
+		"vue": "^3.5.47"
 	},
 	"devDependencies": {
 		"@astrojs/mdx": "8.1.6",
@@ -47,11 +52,13 @@
 		"@pagefind/default-ui": "^1.6.0",
 		"@tailwindcss/typography": "0.5.20",
 		"@typescript-eslint/parser": "^8.74.0",
+		"@vue/test-utils": "^2.6.0",
 		"clsx": "2.1.1",
 		"eslint": "^10.16.0",
 		"eslint-plugin-astro": "^3.2.3",
 		"eslint-plugin-jsx-a11y": "^6.10.2",
 		"husky": "^9.1.7",
+		"jsdom": "^31.0.1",
 		"lint-staged": "^17.6.3",
 		"mdast-util-to-string": "^4.0.0",
 		"motion": "^14.14.0",
@@ -63,7 +70,8 @@
 		"slugify": "^1.6.9",
 		"tailwind-merge": "3.7.3",
 		"tailwindcss": "4.3.5",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"*.{astro,js,jsx,ts,tsx,md,mdx,json}": [

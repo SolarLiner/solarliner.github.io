@@ -1,8 +1,8 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout'
-import ListPosts from '@/components/ListPosts'
-import TitlePage from '@/components/TitlePage'
-import { getTags, getPostByTag } from '@/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ListPosts from '@/components/ListPosts.astro'
+import TitlePage from '@/components/TitlePage.astro'
+import { getTags, getPostByTag } from '@/utils/post'
 
 export async function getStaticPaths() {
 	const tags = await getTags()
@@ -11,6 +11,10 @@ export async function getStaticPaths() {
 		params: { tag },
 		props: { tag }
 	}))
+}
+
+export interface Props {
+	tag: string
 }
 
 const { tag } = Astro.props
