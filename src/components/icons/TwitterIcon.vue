@@ -1,7 +1,13 @@
+<script setup lang="ts">
+const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+</script>
+
 <template>
 <svg
 	xmlns='http://www.w3.org/2000/svg'
-	class='w-8 md:w-6'
+	class='icon icon-tabler w-8 md:w-6 h-8 md:h-6'
+	:width="width"
+	:height="height"
 	viewBox='0 0 24 24'
 	stroke-width='1.3'
 	stroke='currentColor'

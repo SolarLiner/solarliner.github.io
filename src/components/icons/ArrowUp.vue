@@ -4,7 +4,7 @@ const { width = 24, height = 24 } = defineProps<{ width?: number | string; heigh
 
 <template>
 <svg
-	class='feather feather-arrow-up-right'
+	class='feather feather-arrow-up-right icon icon-tabler'
 	fill='none'
 	:height="height"
 	stroke='currentColor'

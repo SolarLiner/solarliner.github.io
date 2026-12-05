@@ -1,11 +1,16 @@
+<script setup lang="ts">
+const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+</script>
+
 <template>
 <svg
 	enable-background='new 0 0 32 32'
-	height='32px'
+	class="icon icon-tabler"
+	:height="height"
 	id='Layer_1'
 	version='1.0'
 	viewBox='0 0 32 32'
-	width='32px'
+	:width="width"
 	xml:space='preserve'
 	xmlns='http://www.w3.org/2000/svg'
 	xmlns:xlink='http://www.w3.org/1999/xlink'

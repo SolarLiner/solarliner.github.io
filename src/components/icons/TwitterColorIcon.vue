@@ -1,10 +1,15 @@
+<script setup lang="ts">
+const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+</script>
+
 <template>
 <svg
-	height='32px'
+    class="icon icon-tabler"
+	:height="height"
 	style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'
 	version='1.1'
 	viewBox='0 0 512 512'
-	width='32px'
+	:width="width"
 	xml:space='preserve'
 	xmlns='http://www.w3.org/2000/svg'
 	xmlns:xlink='http://www.w3.org/1999/xlink'

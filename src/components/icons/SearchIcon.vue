@@ -1,7 +1,13 @@
+<script setup lang="ts">
+const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+</script>
+
 <template>
 <svg
 	aria-label='search'
-	class='h-6 w-6'
+	class='icon icon-tabler h-6 w-6'
+	:width="width"
+	:height="height"
 	viewBox='0 0 24 24'
 	fill='none'
 	stroke='currentColor'
