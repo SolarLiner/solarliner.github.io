@@ -1,5 +1,4 @@
-<!--?xml version="1.0" ?-->
-<!doctype html>
+<template>
 <svg
 	height='32px'
 	style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'
@@ -23,3 +22,4 @@
 		></path>
 	</g>
 </svg>
+</template>

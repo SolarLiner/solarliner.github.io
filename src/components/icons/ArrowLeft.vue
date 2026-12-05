@@ -1,12 +1,13 @@
----
-const { width = 24, height = 24 } = Astro.props
----
+<script setup lang="ts">
+const { width = 24, height = 24 } = defineProps<{ width?: number | string; height?: number | string }>()
+</script>
 
+<template>
 <svg
 	xmlns='http://www.w3.org/2000/svg'
 	class='icon icon-tabler icon-tabler-circle-arrow-left-filled'
-	width={width}
-	height={height}
+	:width="width"
+	:height="height"
 	viewBox='0 0 24 24'
 	stroke-width='1.25'
 	stroke='currentColor'
@@ -21,3 +22,4 @@ const { width = 24, height = 24 } = Astro.props
 		fill='currentColor'
 	></path>
 </svg>
+</template>

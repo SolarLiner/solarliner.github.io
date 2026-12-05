@@ -1,3 +1,4 @@
+<template>
 <svg
 	xmlns='http://www.w3.org/2000/svg'
 	class='icon icon-tabler icon-tabler-share'
@@ -17,3 +18,4 @@
 	<path d='M8.7 10.7l6.6 -3.4'></path>
 	<path d='M8.7 13.3l6.6 3.4'></path>
 </svg>
+</template>

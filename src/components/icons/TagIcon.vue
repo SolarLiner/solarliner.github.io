@@ -1,3 +1,4 @@
+<template>
 <svg
 	xmlns='http://www.w3.org/2000/svg'
 	class='w-8 md:w-6'
@@ -13,3 +14,4 @@
 	<path d='M17.573 18.407l2.834 -2.834a2.025 2.025 0 0 0 0 -2.864l-7.117 -7.116'></path>
 	<path d='M6 9h-.01'></path>
 </svg>
+</template>

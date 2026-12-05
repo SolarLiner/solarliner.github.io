@@ -1,3 +1,4 @@
+<template>
 <svg
 	enable-background='new 0 0 32 32'
 	height='32px'
@@ -30,3 +31,4 @@
 	<g></g>
 	<g></g>
 </svg>
+</template>
