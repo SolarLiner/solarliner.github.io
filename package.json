@@ -29,6 +29,7 @@
 		"format:check": "prettier --plugin-search-dir=. --check .",
 		"format": "prettier --plugin-search-dir=. --write .",
 		"lint": "eslint .",
+		"test": "vitest run",
 		"pre-commit": "lint-staged",
 		"prepare": "husky"
 	},
@@ -67,7 +68,8 @@
 		"slugify": "^1.6.9",
 		"tailwind-merge": "3.7.3",
 		"tailwindcss": "4.3.5",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"*.{astro,js,jsx,ts,tsx,md,mdx,json}": [

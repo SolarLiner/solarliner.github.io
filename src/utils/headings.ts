@@ -26,8 +26,9 @@ export function buildToc(headings: MarkdownHeading[]) {
 
 	for (const heading of headings) {
 		if (heading.depth > stack[stack.length - 1].depth) {
-			stack[stack.length - 1].subheadings.push(makeToc(heading))
-			stack.push(makeToc(heading))
+			const child = makeToc(heading)
+			stack[stack.length - 1].subheadings.push(child)
+			stack.push(child)
 		} else {
 			while (stack.length > 0 && heading.depth <= stack[stack.length - 1].depth) {
 				stack.pop()
@@ -38,8 +39,9 @@ export function buildToc(headings: MarkdownHeading[]) {
         stack.push(h)
         continue
 			}
-			stack[stack.length - 1].subheadings.push(makeToc(heading))
-			stack.push(makeToc(heading))
+			const child = makeToc(heading)
+			stack[stack.length - 1].subheadings.push(child)
+			stack.push(child)
 		}
 	}
 
