@@ -89,7 +89,7 @@ Code generation can be integrated by specifying a command to execute as a custom
 ## ... is also a C/C++ build system
 When using Visual Studio on Windows for C/C++ projects, the exact same build system is used. Since it's Windows-specific in this case, it cannot be used for cross-platform projects. However, many of the concepts above still work: it's possible for the build system to automatically find files to compile in a specific folder
 
-# A new language for CMake
+# Side-stepping the interface
 
 At this point, you may agree with me that, yeah, CMake the language is not the greatest, but still disagree that we need to overhaul it. After all, it's merely a description of the build system, an instrumental goal only required to allow for the possibility of building the actual code of the actual project you're working on.
 
