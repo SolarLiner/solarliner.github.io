@@ -1,6 +1,7 @@
 ---
 title: CMake is a turd-shaped gold nugget
 description: CMake has a lot of things going. Its language is not one of them.
+draft: true
 heroImage: ../../assets/images/ajeet-mestry-UBhpOIHnazM-unsplash.jpeg
 category: Software Engineering
 pubDate: 2026-12-12
