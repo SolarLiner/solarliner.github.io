@@ -1,6 +1,6 @@
 ---
 import Title from './Title.astro'
-import Shape from './icons/Shape.astro'
+import Shape from './icons/Shape.vue'
 type Props = {
 	title: string
 	subtitle?: string
@@ -10,7 +10,7 @@ const { title, subtitle } = Astro.props
 ---
 
 <div class='flex justify-start items-center gap-2 title'>
-	<Shape />
+	<Shape width='40' height='40' />
 	<Title>{title}</Title>
 	{subtitle && (
 		<>

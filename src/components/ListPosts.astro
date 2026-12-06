@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import PostCard from '@/components/PostCard'
-import { cn } from '@/utils'
+import PostCard from '@/components/PostCard.astro'
+import { cn } from '@/utils/cn'
 
 type Props = {
 	posts: CollectionEntry<'blog'>[]
@@ -18,9 +18,7 @@ const { posts, FirstBig = false } = Astro.props
 	)}
 >
 	{posts.map(async (post) => {
-		const {
-			frontmatter: { minutesRead }
-		} = post.rendered?.metadata
+		const minutesRead = post.rendered?.metadata?.frontmatter?.minutesRead
 
 		return <PostCard id={post.id} data={post.data} readTime={minutesRead} eagerImage={true} />
 	})}
